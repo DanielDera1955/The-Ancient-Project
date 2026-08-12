@@ -299,65 +299,6 @@
   .foot-logo{ font-family:'IBM Plex Mono',monospace; font-weight:700; font-size:14px; }
   .foot-note{ font-size:12px; color:var(--muted); margin-top:6px; }
 
-  /* ===== PREVIEW STRIP ===== */
-  .preview-strip-outer{
-    position:relative;
-    margin-bottom:34px;
-    overflow:hidden;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 40px, #000 calc(100% - 40px), transparent 100%);
-    mask-image: linear-gradient(90deg, transparent 0, #000 40px, #000 calc(100% - 40px), transparent 100%);
-  }
-  .preview-strip-track{
-    display:flex;
-    gap:16px;
-    width:max-content;
-    animation: preview-scroll 34s linear infinite;
-  }
-  .preview-strip-outer:hover .preview-strip-track,
-  .preview-strip-outer:active .preview-strip-track{
-    animation-play-state: paused;
-  }
-  @keyframes preview-scroll{
-    from{ transform:translateX(0); }
-    to{ transform:translateX(-50%); }
-  }
-  .preview-tile{
-    flex:0 0 auto;
-    width:220px;
-    text-decoration:none;
-    color:var(--ink);
-    display:block;
-  }
-  .preview-thumb{
-    width:220px;
-    height:130px;
-    border-radius:10px;
-    border:1.5px solid var(--line);
-    overflow:hidden;
-    position:relative;
-  }
-  .preview-thumb img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    display:block;
-  }
-  .preview-name{
-    font-family:'IBM Plex Mono',monospace;
-    font-weight:600;
-    font-size:13px;
-    margin-top:9px;
-  }
-  .preview-tag{
-    font-size:11px;
-    color:var(--muted);
-    margin-top:2px;
-  }
-  @media (max-width:680px){
-    .preview-tile{ width:170px; }
-    .preview-thumb{ width:170px; height:100px; }
-  }
-
   .offer-grid{ grid-template-columns:1fr 1fr; }
   @media (max-width:600px){
     .offer-grid{ grid-template-columns:1fr !important; }
@@ -488,42 +429,6 @@
       if (rect.top < window.innerHeight) startCounters();
     }, { passive: true });
     </script>
-    <div class="preview-strip-outer">
-      <div class="preview-strip-track" id="previewTrack">
-        <!-- tiles injected by script, duplicated for seamless loop -->
-      </div>
-    </div>
-    <script>
-    (function(){
-      const projects = [
-        { name:"BrandVault", tag:"Brand identity system", url:"https://brandvault-1059279759936.europe-west1.run.app/", img:"images/brandvault.jpg" },
-        { name:"RideConnect", tag:"Ride-hailing PWA", url:"https://rideconnect-1059279759936.europe-west1.run.app/", img:"images/rideconnect.jpg" },
-        { name:"Smart Traffic Control", tag:"ML traffic system", url:"https://smart-traffic-management-system-60597854905.europe-west1.run.app/", img:"images/smarttraffic.jpg" },
-        { name:"Caritas Noticeboard", tag:"Real-time school board", url:"https://schoolnoticeboard.netlify.app/", img:"images/noticeboard.jpg" },
-        { name:"Teaching Evaluation", tag:"Lecturer assessments", url:"https://teaching-evaluation-system.netlify.app/", img:"images/teachingeval.jpg" },
-        { name:"School Management", tag:"Admin & records", url:"https://schoolmanagementsystem-101.netlify.app/", img:"images/schoolpro.jpg" },
-        { name:"Student Performance", tag:"Analytics dashboard", url:"https://student-performance-dashboard-system.netlify.app/", img:"images/studentperf.jpg" },
-        { name:"Nursing Advisory", tag:"Expert system", url:"https://nursing-advisory-expert-system-101.vercel.app/", img:"images/nursing.jpg" },
-        { name:"Momentum", tag:"Fitness tracker", url:"https://momentum-get-fit.vercel.app/", img:"images/momentum.jpg" },
-        { name:"EduShare", tag:"Postgraduate e-learning", url:"https://edushare-collins-project.vercel.app/", img:"images/edushare.jpg" }
-      ];
-      const track = document.getElementById('previewTrack');
-      function buildTiles(list){
-        return list.map(p => `
-          <a class="preview-tile" href="${p.url}" target="_blank" rel="noopener">
-            <div class="preview-thumb">
-              <img src="${p.img}" alt="${p.name} preview" loading="lazy">
-            </div>
-            <div class="preview-name">${p.name}</div>
-            <div class="preview-tag">${p.tag}</div>
-          </a>
-        `).join('');
-      }
-      // Duplicate the set once so the -50% translateX loops seamlessly
-      track.innerHTML = buildTiles(projects) + buildTiles(projects);
-    })();
-    </script>
-
     <div class="case-grid">
 
       <div class="case">
