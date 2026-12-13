@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Ancient Project | Seminar Reports and Final Year Project Builds</title>
+<meta name="description" content="Seminar defense reports first. Full project reports and working software for your final defense next.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap');
+:root{--ink:#16273A;--paper:#EAF1F5;--card:#fff;--accent:#FF6B35;--line:#C4D5DE;--muted:#5C7384;--ok:#1A8F62;--grid:rgba(22,39,58,.06)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper) linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;font-family:Inter,sans-serif;color:var(--ink);line-height:1.5}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+a{color:inherit}
+.mono{font-family:'IBM Plex Mono',monospace}
+nav{display:flex;justify-content:space-between;align-items:center;padding:24px 0;position:relative}
+.logo{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:24px;letter-spacing:-.3px}.logo span{color:var(--accent)}
+.navlinks{display:flex;gap:26px;font-size:14px;font-weight:500}
+.navlinks a{text-decoration:none;color:var(--muted)}.navlinks a:hover{color:var(--ink)}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:4px}
+.burger i{display:block;width:24px;height:2px;background:var(--ink)}
+.mm{display:none;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--card);border:1.5px solid var(--line);border-radius:8px;z-index:9}
+.mm.open{display:flex}.mm a{padding:13px 20px;text-decoration:none;border-bottom:1px solid var(--line)}.mm a:last-child{border:0}
+@media(max-width:600px){.navlinks{display:none}.burger{display:flex}.logo{font-size:20px}}
+
+.hero{padding:56px 0 48px}
+h1{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:48px;line-height:1.12;letter-spacing:-1px;max-width:700px}
+.hero p{margin-top:18px;font-size:17px;color:var(--muted);max-width:560px}
+.cta{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:600;padding:13px 22px;border-radius:6px;text-decoration:none;display:inline-block}
+.b1{background:var(--ink);color:#fff}.b2{border:1.5px solid var(--ink)}
+
+/* semester track: the one memorable element */
+.track{margin-top:44px;background:var(--card);border:1.5px solid var(--ink);border-radius:10px;padding:26px 28px}
+.rail{position:relative;display:flex;justify-content:space-between;margin:6px 0 0}
+.rail:before{content:"";position:absolute;left:8px;right:8px;top:9px;height:3px;background:var(--line)}
+@keyframes fill{to{width:calc(33% - 8px)}}
+.node{position:relative;z-index:1;width:25%;font-size:13px}
+.node:first-child{width:auto}.node:last-child{text-align:right}
+.dot{width:21px;height:21px;border-radius:50%;background:var(--card);border:3px solid var(--line);margin-bottom:10px}
+.node.on .dot{border-color:var(--accent);background:var(--accent);box-shadow:0 0 0 5px rgba(255,107,53,.18)}
+.node em{display:block;font-style:normal;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--accent);margin-bottom:2px}.node b{display:block;font-size:14px}.node span{color:var(--muted)}
+.node:last-child .dot{margin-left:auto}
+@media(max-width:680px){.rail{flex-direction:column;gap:22px}.rail:before,.rail:after{display:none}.node,.node:first-child{width:auto}.node:last-child{text-align:left}.node:last-child .dot{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.rail:after{animation:none;width:calc(33% - 8px)}}
+
+.sec{padding:48px 0;border-top:1.5px dashed var(--line)}
+.lab{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--accent);font-weight:600;margin-bottom:6px}
+.tt{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:26px;margin-bottom:12px}
+.lead{color:var(--muted);max-width:640px;margin-bottom:28px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:22px 24px}
+.card h3{font-size:16px;margin-bottom:8px}.card p{font-size:14px;color:var(--muted)}
+.card.feat{border-color:var(--ink);position:relative}
+.badge{position:absolute;top:-13px;left:24px;background:var(--ink);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700;padding:4px 12px;border-radius:4px}
+.badge.alt{background:var(--accent)}
+.amt{font-family:'IBM Plex Mono',monospace;font-size:34px;font-weight:700;margin:8px 0}
+.pn{font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--muted);font-weight:600}
+.pay{font-size:13px;color:var(--muted);margin:8px 0 14px}
+ul.l{list-style:none;font-size:14px}ul.l li{padding:7px 0 7px 22px;border-top:1px dashed var(--line);position:relative}
+ul.l li:first-child{border:0}ul.l li:before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:700}
+.upg{margin-top:18px;background:#fff8f5;border:1.5px solid var(--accent);border-radius:10px;padding:20px 24px}
+.upg h3{font-family:'IBM Plex Mono',monospace;font-size:15px;color:var(--accent);margin-bottom:6px}
+.upg p{font-size:14px}
+.stats{display:flex;gap:36px;margin-bottom:26px;flex-wrap:wrap}
+.stats b{display:block;font-family:'IBM Plex Mono',monospace;font-size:42px;line-height:1;color:var(--accent)}
+.stats div:last-child b{color:var(--ink)}.q p{color:var(--ink);font-size:15px}.q span{display:block;margin-top:10px;font-size:13px;color:var(--muted)}.stats span{font-size:13px;color:var(--muted)}
+.cn{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:17px}
+.by{font-size:12px;color:var(--muted);margin:3px 0 8px}.by strong{color:var(--ink)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.tag{font-family:'IBM Plex Mono',monospace;font-size:11px;background:var(--paper);border:1px solid var(--line);padding:3px 9px;border-radius:20px}
+.cb{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.ok{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ok);border:1.5px solid var(--ok);border-radius:4px;padding:3px 9px}
+.cl{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--accent);font-weight:600;text-decoration:none}
+.dl{display:inline-block;margin-top:12px;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;background:var(--paper);border:1.5px solid var(--line);border-radius:6px;padding:8px 14px;text-decoration:none}
+.warn{margin-top:26px;background:#fff8f5;border:1.5px solid var(--accent);border-radius:10px;padding:18px 22px;font-size:14px}
+.warn b{display:block;font-family:'IBM Plex Mono',monospace;color:var(--accent);margin-bottom:4px}
+.addon{margin-top:18px;border:1.5px dashed var(--line);border-radius:10px;padding:22px 24px;background:var(--paper)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.sn{font-family:'IBM Plex Mono',monospace;color:var(--accent);font-weight:700;font-size:13px}
+.steps h4{margin:6px 0 4px;font-size:15px}.steps p{font-size:13px;color:var(--muted)}
+.form{background:var(--card);border:1.5px solid var(--ink);border-radius:10px;padding:32px}
+.form h3{font-family:'IBM Plex Mono',monospace;font-size:20px}
+.form>.sub{font-size:14px;color:var(--muted);margin-bottom:8px}
+label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:18px 0 6px}
+input,textarea,select{width:100%;border:1.5px solid var(--line);border-radius:6px;padding:12px 14px;font:inherit;font-size:15px;background:var(--paper);color:var(--ink)}
+textarea{min-height:100px;resize:vertical}
+input:focus,textarea:focus,select:focus,.btn:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sub-btn{margin-top:24px;width:100%;background:var(--ink);color:#fff;border:0;border-radius:6px;padding:15px;font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:15px;cursor:pointer}
+.sub-btn:disabled{opacity:.6}
+.note{font-size:12px;color:var(--muted);margin-top:12px;text-align:center}
+.wa{position:fixed;right:16px;bottom:16px;z-index:20;background:var(--ok);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;padding:12px 18px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.22);transition:opacity .2s}.wa.hide{opacity:0;pointer-events:none}
+.sh{display:flex;align-items:baseline;gap:12px;margin:34px 0 14px}.sh span{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--accent)}.sh h3{font-family:'IBM Plex Mono',monospace;font-size:19px}
+.stack{display:flex;flex-direction:column;gap:18px}
+.tl{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--ink)}
+.shotw{display:block;position:relative;overflow:hidden;margin:-22px -24px 16px;border-radius:9px 9px 0 0;border-bottom:1.5px solid var(--line);background:var(--paper)}
+.shot{display:block;width:100%;height:auto;transition:transform .4s ease}
+.shotw:hover .shot{transform:scale(1.05)}
+.vl{position:absolute;left:12px;bottom:12px;background:var(--ink);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;padding:7px 12px;border-radius:6px;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s}
+.shotw:hover .vl{opacity:1;transform:none}
+.card:has(.shotw){transition:transform .25s,box-shadow .25s}.card:has(.shotw):hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(20,35,60,.12)}
+footer{padding:34px 0 50px;text-align:center;font-size:12px;color:var(--muted)}
+footer b{display:block;font-family:'IBM Plex Mono',monospace;color:var(--ink);font-size:14px}
+@media(max-width:760px){h1{font-size:32px}.g2,.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav>
+  <div class="logo">The <span>Ancient</span> Project</div>
+  <div class="navlinks"><a href="#about">About</a><a href="#work">Past work</a><a href="#pricing">Pricing</a><a href="#request">Request</a></div>
+  <button class="burger" onclick="document.getElementById('mm').classList.toggle('open')" aria-label="Menu"><i></i><i></i><i></i></button>
+  <div class="mm" id="mm"><a href="#about">About</a><a href="#work">Past work</a><a href="#pricing">Pricing</a><a href="#request">Request</a></div>
+</nav>
+
+<section class="hero">
+  <h1>Seminar report first.<br>Full project build next.</h1>
+  <p>For final-year students at any university. We write your seminar defense report to your school's guidelines, then expand it into the full report and working software if your department requires it.</p>
+  <div class="cta"><a href="#request" class="btn b1">Request your seminar report</a><a href="#pricing" class="btn b2">See pricing</a></div>
+
+  <div class="track" id="path">
+    <div class="rail">
+      <div class="node"><div class="dot"></div><em>Step 1</em><b>Seminar report</b><span>First semester.</span></div>
+      <div class="node"><div class="dot"></div><em>Step 2</em><b>Seminar defense</b><span>You present. We prep you.</span></div>
+      <div class="node"><div class="dot"></div><em>Step 3</em><b>Full report + software</b><span>Second semester.</span></div>
+      <div class="node"><div class="dot"></div><em>Step 4</em><b>Final defense</b><span>Live demo, ready.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="lab">Who is behind this</div>
+  <div class="tt">Hi, I'm Daniel</div>
+  <p class="lead">I'm a 2026/2027 graduate of Caritas University and I've delivered work for more than 15 students. Some of the software projects are live below, so you can open them yourself. Send me your topic and I'll handle it.</p>
+  <div class="g2">
+    <div class="card"><h3>You see the plan before you pay</h3><p>Every request gets a scope, timeline and exact price on WhatsApp first. Nothing starts until you agree.</p></div>
+    <div class="card"><h3>You can check the work first</h3><p>Open any live project below and see exactly the standard you are getting.</p></div>
+    <div class="card"><h3>Changes until your defense</h3><p>Supervisor wants something different? Tell me and I'll adjust it. No extra charge for reasonable revisions.</p></div>
+    <div class="card"><h3>You talk to me directly</h3><p>No middlemen. You message me on WhatsApp and I reply.</p></div>
+  </div>
+  <div id="qs" class="g2" style="margin-top:18px"></div>
+</section>
+
+<section class="sec" id="work">
+  <div class="lab">Delivered</div>
+  <div class="tt">Projects already live</div>
+  <div class="stats">
+    <div><b id="c0">0</b><span>Students served</span></div>
+    <div><b id="c1">0</b><span>Software projects live</span></div>
+  </div>
+  <div class="g2" id="cases"></div>
+  <p class="note" style="margin-top:16px">Report samples show the front pages and Chapter 1 of each delivered report. The full report goes to the student.</p>
+  <div class="warn"><b>Seminar slots fill early</b>Defense dates are set by your department and do not move. The closer your date, the fewer projects I can take, so request early.</div>
+</section>
+
+<section class="sec" id="pricing">
+  <div class="lab">Pricing</div>
+  <div class="tt">Pick the stage you are at</div>
+  <p class="lead">Most students start with the seminar report and upgrade for their final defense. If your department requires software and you already know it, you can book the full package now.</p>
+
+  <div class="sh"><span>Step 1</span><h3>Seminar report</h3></div>
+  <div class="card feat wide">
+    <div class="pn">Seminar Report</div>
+    <div class="amt">₦55,000</div>
+    <ul class="l">
+      <li>Complete seminar report on your project topic</li>
+      <li>Background, problem statement, literature review and methodology</li>
+      <li>Formatted to your school's official guidelines</li>
+      <li>Summary of your work plus the questions your panel is likely to ask</li>
+      <li>Revisions and WhatsApp support throughout</li>
+    </ul>
+  </div>
+
+  <div class="sh"><span>Step 2</span><h3>Project report and software build</h3></div>
+  <div class="g2">
+    <div class="card feat">
+      <div class="pn">Full Software + Report</div>
+      <div class="amt">₦140,000</div>
+      <ul class="l">
+        <li>Working web application built around your topic</li>
+        <li>Deployed live on a link you can demo at your final defense</li>
+        <li>Complete multi-chapter report written around your software</li>
+        <li>Defense summary and likely panel questions</li>
+        <li>Revisions and WhatsApp support throughout</li>
+      </ul>
+    </div>
+    <div class="stack">
+      <div class="card"><div class="pn">Software Only</div><div class="amt" style="font-size:28px">₦95,000</div><p>For students who are writing the report themselves and only need the build. Deployed live, with revisions and WhatsApp support.</p></div>
+      <div class="card"><div class="pn">Project Report Only</div><div class="amt" style="font-size:28px">₦75,000</div><p>For departments that need no software at final defense. Full multi-chapter report, revisions, defense prep and WhatsApp support.</p><p style="margin-top:10px"><a class="tl" href="reports/sample-business-report-1-sample.pdf" target="_blank" rel="noopener">Sample report 1 (PDF)</a> &nbsp;·&nbsp; <a class="tl" href="reports/sample-business-report-2-sample.pdf" target="_blank" rel="noopener">Sample report 2 (PDF)</a></p></div>
+    </div>
+  </div>
+
+  <div class="addon">
+    <div class="pn" style="margin-bottom:6px">Optional add-on for any software plan</div>
+    <h3 class="mono" style="font-size:16px;margin-bottom:8px">Custom domain + Google indexing: +₦30,000</h3>
+    <p style="font-size:14px;color:var(--muted)">Your project gets its own domain, like yourproject.com, and is submitted to Google Search Console so it becomes searchable within days. Looks cleaner on your CV and stays yours after defense.</p>
+  </div>
+  <p class="note" style="margin-top:18px">Prices cover most projects. Send your topic and you get an honest quote before anything starts.</p>
+</section>
+
+<section class="sec">
+  <div class="lab">Process</div>
+  <div class="tt">How a request works</div>
+  <div class="steps">
+    <div><div class="sn">01</div><h4>Send your topic</h4><p>Name, project title, WhatsApp number and a short description.</p></div>
+    <div><div class="sn">02</div><h4>Get scope and price</h4><p>A plan, timeline and exact price on WhatsApp before anything starts.</p></div>
+    <div><div class="sn">03</div><h4>We write and build</h4><p>Seminar report first. Full report and live software at your final stage.</p></div>
+    <div><div class="sn">04</div><h4>Review and defend</h4><p>Ask for changes any time before your defense.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="request">
+  <div class="lab">Start here</div>
+  <div class="tt">Request your work</div>
+  <p class="lead" style="margin-bottom:18px">Fill the form below, or chat me directly on WhatsApp if you prefer. Use WhatsApp too if the form does not work or if I have not replied within 24 hours. My number is <strong style="color:var(--ink)">0814 185 0484</strong>.</p>
+  <a class="btn b2" href="https://wa.me/2348141850484?text=Hi%20Daniel%2C%20I%20saw%20your%20website.%20Please%20send%20me%20the%20plan%2C%20requirements%20and%20price%20for%20my%20final%20year%20report%20%2F%20project%20build.%20My%20department%20and%20topic%3A%20" target="_blank" rel="noopener" style="margin-bottom:20px">Chat on WhatsApp</a>
+  <div class="form">
+    <div id="fb">
+      <h3>Tell us about your project</h3>
+      <div class="sub">We reply on WhatsApp with a scope and price. No payment to submit.</div>
+      <label for="name">Your name</label><input id="name" placeholder="e.g. Adaeze Okafor" autocomplete="name">
+      <label for="svc">What do you need?</label>
+      <select id="svc"><option>Seminar report (first semester)</option><option>Software + full report</option><option>Software only</option><option>Final report only</option><option>Not sure yet</option></select>
+      <label for="title">Project title</label><input id="title" placeholder="e.g. Online Voting System">
+      <label for="wa">WhatsApp number</label><input id="wa" type="tel" placeholder="e.g. 0915 126 6633" autocomplete="tel">
+      <label for="desc">Describe your project</label><textarea id="desc" placeholder="What is the project about? Leave empty if you don't know yet."></textarea>
+      <button class="sub-btn" id="sb" onclick="send()">Send request</button>
+      <div class="note">We respond within 24 hours. If you do not hear back, message <a href="https://wa.me/2348141850484?text=Hi%20Daniel%2C%20I%20saw%20your%20website.%20Please%20send%20me%20the%20plan%2C%20requirements%20and%20price%20for%20my%20final%20year%20report%20%2F%20project%20build.%20My%20department%20and%20topic%3A%20" target="_blank" rel="noopener">0814 185 0484</a> on WhatsApp.</div>
+    </div>
+    <div id="ft" style="display:none;text-align:center;padding:40px 0">
+      <div style="font-size:36px;margin-bottom:12px">✓</div>
+      <h3>Request received.</h3>
+      <div class="sub" style="margin-top:10px">We will message you on WhatsApp within 24 hours with a scope and price. You pay nothing until you are happy with the plan. If you do not hear from me, message <a href="https://wa.me/2348141850484?text=Hi%20Daniel%2C%20I%20saw%20your%20website.%20Please%20send%20me%20the%20plan%2C%20requirements%20and%20price%20for%20my%20final%20year%20report%20%2F%20project%20build.%20My%20department%20and%20topic%3A%20" target="_blank" rel="noopener">0814 185 0484</a> on WhatsApp.</div>
+    </div>
+  </div>
+</section>
+
+<a class="wa" id="wa-fab" href="https://wa.me/2348141850484?text=Hi%20Daniel%2C%20I%20saw%20your%20website.%20Please%20send%20me%20the%20plan%2C%20requirements%20and%20price%20for%20my%20final%20year%20report%20%2F%20project%20build.%20My%20department%20and%20topic%3A%20" target="_blank" rel="noopener">Chat on WhatsApp</a>
+<footer><b>The Ancient Project</b>Written. Built. Yours.</footer>
+</div>
+
+<script>
+var cases=[
+["Student Performance Dashboard","Kenneth","Performance tracking with visual analytics, grade monitoring and progress reports.",["Dashboard","Analytics"],"https://student-performance-dashboard-system.netlify.app/","studentperformance.app","reports/student-performance-dashboard-sample.pdf","img/performance.webp"],
+["School Management System","Francis","School records, class management and administrative operations in one system.",["Full-stack","Admin panel"],"https://schoolmanagementsystem-101.netlify.app/","schoolmanagement.app","reports/school-management-system-sample.pdf","img/schoolpro.webp"],
+["Teaching Evaluation System","Joseph","Platform for managing and submitting lecturer assessments and performance reviews.",["Full-stack","Evaluation"],"https://teaching-evaluation-system.netlify.app/","teachingevaluation.app","reports/teaching-evaluation-system-sample.pdf","img/teaching.webp"],
+["Momentum Fitness Tracker","Ogbonna Emmanuel","Adaptive fitness tracking app that adjusts to activity and progress over time.",["Dashboard","Analytics"],"https://momentum-get-fit.vercel.app/","momentum.app","reports/momentum-fitness-tracker-sample.pdf","img/momentum.webp"],
+["Nursing Advisory Expert System","Okam Somto Chinagorom","Expert system giving School of Nursing students personalized academic advice.",["Expert system","Full-stack"],"https://nursing-advisory-expert-system-101.vercel.app/","nursingadvisory.app","","img/nursing.webp"],
+["EduShare","Sonachukwu Collins","Postgraduate academic portal with course management, assessments and discussion threads.",["Full-stack","Education"],"https://edushare-collins-project.vercel.app/","edushare.app","","img/edushare.webp"],
+["Caritas Noticeboard","","Real-time school notice board with announcements, grade portal, lost and found, and faculty sign-in.",["Real-time","Grade portal"],"https://schoolnoticeboard.netlify.app/","schoolnoticeboard.app","","img/noticeboard.webp","My own final-year project"]
+];
+document.getElementById('cases').innerHTML=cases.map(function(c){
+  return '<div class="card"><a class="shotw" href="'+c[4]+'" target="_blank" rel="noopener"><img class="shot" loading="lazy" src="'+c[7]+'" alt="'+c[0]+' screenshot"><span class="vl">Open live project ↗</span></a><div class="cn">'+c[0]+'</div><div class="by">'+(c[8]||('Built for <strong>'+c[1]+'</strong>'))+'</div><p>'+c[2]+'</p>'
+  +'<div class="tags">'+c[3].map(function(t){return '<span class="tag">'+t+'</span>'}).join('')+'</div>'
+  +'<div class="cb"><span class="ok">✓ Delivered</span><a class="cl" href="'+c[4]+'" target="_blank" rel="noopener">'+c[5]+' ↗</a></div>'
+  +(c[6]?'<a class="dl" href="'+c[6]+'" target="_blank" rel="noopener">Read sample report (PDF)</a>':'')+'</div>';
+}).join('');
+
+var quotes=[]; // add real ones: ["What they said.","Name, Department"]
+if(quotes.length)document.getElementById('qs').innerHTML=quotes.map(function(q){return '<div class="card q"><p>\u201c'+q[0]+'\u201d</p><span>'+q[1]+'</span></div>'}).join('');
+var started=false;
+function count(id,to,x){var el=document.getElementById(id),n=0,s=to/75,t=setInterval(function(){n+=s;if(n>=to){el.textContent=to+(x||'');clearInterval(t)}else el.textContent=Math.floor(n)},16)}
+function go(){if(started)return;started=true;count('c0',15,'+');count('c1',cases.length)}
+if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){go();o.disconnect()}},{threshold:.05});o.observe(document.getElementById('work'))}else go();
+
+if('IntersectionObserver' in window){new IntersectionObserver(function(e){document.getElementById('wa-fab').classList.toggle('hide',e[0].isIntersecting)},{threshold:.15}).observe(document.getElementById('request'))}
+async function send(){
+  var v=function(i){return document.getElementById(i).value.trim()};
+  if(!v('name')||!v('title')||!v('wa')){alert('Please fill in your name, project title and WhatsApp number.');return}
+  var b=document.getElementById('sb');b.textContent='Sending...';b.disabled=true;
+  try{
+    var r=await fetch('https://formspree.io/f/xwvangov',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({name:v('name'),service:v('svc'),project_title:v('title'),whatsapp:v('wa'),project_description:v('desc')})});
+    if(r.ok){document.getElementById('fb').style.display='none';document.getElementById('ft').style.display='block'}
+    else throw 0;
+  }catch(e){b.textContent='Send request';b.disabled=false;alert('Something went wrong. Please try again.')}
+}
+</script>
+</body>
+</html>
